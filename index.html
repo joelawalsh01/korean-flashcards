@@ -257,6 +257,37 @@
     justify-content: center;
     gap: 10px;
   }
+  /* --- Direction toggle (same look as verbs.html) --- */
+  .mode-toggle {
+    display: inline-flex;
+    background: #e6e9f2;
+    padding: 4px;
+    border-radius: 24px;
+    margin-bottom: 16px;
+  }
+
+  .mode-btn {
+    padding: 6px 18px;
+    border: none;
+    background: transparent;
+    color: #7048e8;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .mode-btn.active { background: #7048e8; color: #fff; }
+
+  /* Sentences don't fit at single-word sizes. */
+  .card-main { word-break: keep-all; }
+  .card-front .card-main.long { font-size: 1.2rem; }
+  .card-back .card-main.long  { font-size: 1.35rem; }
+
+  .card-front .speak-btn { background: #eef1ff; }
+  .card-front .speak-btn:hover { background: #dde3ff; }
+
   /* --- Deck Switcher (shared across index/numbers/verbs/particles) --- */
   .deck-switch {
     display: inline-flex;
@@ -294,6 +325,11 @@
 <h1>Korean Flashcards</h1>
 <p class="subtitle">Conversations 1–3 + TTMIK Lessons 7, 9, 10</p>
 
+<div class="mode-toggle dir-toggle">
+  <button class="mode-btn active" data-dir="en-ko">English → 한국어</button>
+  <button class="mode-btn" data-dir="ko-en">한국어 → English</button>
+</div>
+
 <div class="filters" id="filters"></div>
 
 <div class="controls">
@@ -305,7 +341,7 @@
   <div class="card" id="card">
     <div class="card-face card-front">
       <span class="card-category" id="frontCat"></span>
-      <span class="card-main" id="frontMain"></span>
+      <div class="main-row"><span class="card-main" id="frontMain"></span><span id="frontSpeak"></span></div>
       <span class="card-hint">tap to flip</span>
     </div>
     <div class="card-face card-back">
@@ -716,11 +752,126 @@ const allCards = [
   { english: "winter", korean: "겨울", romanization: "gyeoul", pronunciation: null, category: "Noun" },
   { english: "summer", korean: "여름", romanization: "yeoreum", pronunciation: null, category: "Noun" },
   { english: "daycare, nursery", korean: "어린이집", romanization: "eorinijip", pronunciation: "어린이 (child) + 집", category: "Noun" },
+
+  // ===== Class 37 (TTMIK Level 2, Lesson 6) — But, However =====
+
+  // Conjunctions
+  { english: "but, however (more formal)", korean: "그렇지만", romanization: "geureochiman", pronunciation: "[그러치만] · 좋아요. 그렇지만 비싸요.", category: "Conjunction" },
+  { english: "but, however; and so (sets up a contrast or background)", korean: "그런데", romanization: "geureonde", pronunciation: "피곤해요. 그런데 영화 보고 싶어요.", category: "Conjunction" },
+
+  // Suffix
+  { english: "want to (verb stem + 고 싶어요)", korean: "-고 싶어요", speech: "고 싶어요", romanization: "-go sipeoyo", pronunciation: "보다 → 보고 싶어요 = I want to see", category: "Suffix" },
+
+  // ===== Class 37 (TTMIK Level 2, Lesson 7) — To / From Someone =====
+
+  // Particles
+  { english: "to (a person/animal); also 'from' someone", korean: "한테", romanization: "hante", pronunciation: "어머니한테 가요 = I go to my mom (not 어머니까지)", category: "Particle" },
+  { english: "from (a person/animal)", korean: "한테서", romanization: "hanteseo", pronunciation: "어머니한테서 와요 (not 어머니에서 / 어머니부터)", category: "Particle" },
+
+  // Nouns
+  { english: "mother", korean: "어머니", romanization: "eomeoni", pronunciation: "casual: 엄마", category: "Noun" },
+
+  // ===== Class 37 — Is / Was / Have (the red notes at the end) =====
+  // Its own category: the four shapes (이에요 · 이었어요 · 있어요 · 있었어요) and their negatives
+
+  // Patterns
+  { english: "NOUN is — I am / you are / it is (vowel + 예요 · consonant + 이에요)", korean: "이에요 / 예요", speech: "이에요, 예요", romanization: "ieyo / yeyo", pronunciation: "사과예요 · 책이에요", category: "Is / Was / Have" },
+  { english: "NOUN was — I was / you were / it was (vowel + 였어요 · consonant + 이었어요)", korean: "이었어요 / 였어요", speech: "이었어요, 였어요", romanization: "ieosseoyo / yeosseoyo", pronunciation: "사과였어요 · 책이었어요", category: "Is / Was / Have" },
+  { english: "is NOT a NOUN (present)", korean: "이/가 아니에요", speech: "아니에요", romanization: "i/ga anieyo", pronunciation: "사과가 아니에요 · 책이 아니에요", category: "Is / Was / Have" },
+  { english: "was NOT a NOUN (past)", korean: "이/가 아니었어요", speech: "아니었어요", romanization: "i/ga anieosseoyo", pronunciation: "사과가 아니었어요 · 책이 아니었어요", category: "Is / Was / Have" },
+  { english: "there is NOUN / NOUN exists / I have NOUN", korean: "있어요", romanization: "isseoyo", pronunciation: "[이써요] · 사과가 있어요", category: "Is / Was / Have" },
+  { english: "there isn't NOUN / I don't have NOUN", korean: "없어요", romanization: "eopseoyo", pronunciation: "[업써요] · 사과가 없어요", category: "Is / Was / Have" },
+  { english: "there was NOUN / I had NOUN", korean: "있었어요", romanization: "isseosseoyo", pronunciation: "[이써써요] · 사과가 있었어요", category: "Is / Was / Have" },
+  { english: "there wasn't NOUN / I didn't have NOUN", korean: "없었어요", romanization: "eopseosseoyo", pronunciation: "[업써써요] · 사과가 없었어요", category: "Is / Was / Have" },
+
+  // Apple / book
+  { english: "It is an apple.", korean: "사과예요.", romanization: "sagwayeyo", pronunciation: "사과 ends in a vowel → 예요", category: "Is / Was / Have" },
+  { english: "It was an apple.", korean: "사과였어요.", romanization: "sagwayeosseoyo", pronunciation: "vowel → 였어요", category: "Is / Was / Have" },
+  { english: "It is a book.", korean: "책이에요.", romanization: "chaegieyo", pronunciation: "책 ends in a consonant → 이에요", category: "Is / Was / Have" },
+  { english: "It was a book.", korean: "책이었어요.", romanization: "chaegieosseoyo", pronunciation: "consonant → 이었어요", category: "Is / Was / Have" },
+  { english: "There is an apple. / I have an apple.", korean: "사과가 있어요.", romanization: "sagwaga isseoyo", pronunciation: "[사과가 이써요]", category: "Is / Was / Have" },
+  { english: "There isn't an apple. / I don't have an apple.", korean: "사과가 없어요.", romanization: "sagwaga eopseoyo", pronunciation: "[사과가 업써요]", category: "Is / Was / Have" },
+  { english: "There was an apple. / I had an apple.", korean: "사과가 있었어요.", romanization: "sagwaga isseosseoyo", pronunciation: "[사과가 이써써요]", category: "Is / Was / Have" },
+  { english: "There wasn't an apple. / I didn't have an apple.", korean: "사과가 없었어요.", romanization: "sagwaga eopseosseoyo", pronunciation: "[사과가 업써써요]", category: "Is / Was / Have" },
+
+  // Time
+  { english: "It is time.", korean: "시간이에요.", romanization: "siganieyo", pronunciation: "시간 + 이에요 (consonant)", category: "Is / Was / Have" },
+  { english: "It is not time.", korean: "시간이 아니에요.", romanization: "sigani anieyo", pronunciation: "present · in speech often 시간 아니에요", category: "Is / Was / Have" },
+  { english: "It was not time.", korean: "시간이 아니었어요.", romanization: "sigani anieosseoyo", pronunciation: "past", category: "Is / Was / Have" },
+  { english: "I have time.", korean: "시간이 있어요.", romanization: "sigani isseoyo", pronunciation: "[시가니 이써요]", category: "Is / Was / Have" },
+  { english: "I didn't have time.", korean: "시간이 없었어요.", romanization: "sigani eopseosseoyo", pronunciation: "[시가니 업써써요]", category: "Is / Was / Have" },
+
+  // From the exercises
+  { english: "It was Sunday.", korean: "일요일이었어요.", romanization: "iryoirieosseoyo", pronunciation: "[이료이리어써요] · 일요일 ends in a consonant → 이었어요", category: "Is / Was / Have" },
+  { english: "I went to school yesterday, but it was Sunday.", korean: "어제 학교에 갔어요. 그런데 일요일이었어요.", romanization: "eoje hakgyoe gasseoyo. geureonde iryoirieosseoyo", pronunciation: null, category: "Is / Was / Have" },
+
+  // ===== Sentences — built only from vocabulary already in the decks =====
+  // Translate the whole sentence, then flip. Weighted toward is / was / have.
+
+  // Is / was / is not (이다)
+  { english: "This is a bag.", korean: "이거 가방이에요.", romanization: "igeo gabangieyo", pronunciation: "consonant → 이에요", category: "Sentences" },
+  { english: "That (over there) was a hotel.", korean: "저거 호텔이었어요.", romanization: "jeogeo hoterieosseoyo", pronunciation: "consonant → 이었어요", category: "Sentences" },
+  { english: "It's not coffee. It's milk.", korean: "커피가 아니에요. 우유예요.", romanization: "keopiga anieyo. uyuyeyo", pronunciation: "vowel → 가 아니에요 · 예요", category: "Sentences" },
+  { english: "The teacher is Korean.", korean: "선생님은 한국 사람이에요.", romanization: "seonsaengnimeun hanguk saramieyo", pronunciation: null, category: "Sentences" },
+  { english: "Yesterday was Monday.", korean: "어제는 월요일이었어요.", romanization: "eojeneun woryoirieosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "Today is not Friday.", korean: "오늘은 금요일이 아니에요.", romanization: "oneureun geumyoiri anieyo", pronunciation: "consonant → 이 아니에요", category: "Sentences" },
+  { english: "Tomorrow is Saturday.", korean: "내일은 토요일이에요.", romanization: "naeireun toyoirieyo", pronunciation: null, category: "Sentences" },
+  { english: "It wasn't a taxi. It was a bus.", korean: "택시가 아니었어요. 버스였어요.", romanization: "taeksiga anieosseoyo. beoseuyeosseoyo", pronunciation: "vowel → 가 아니었어요 · 였어요", category: "Sentences" },
+  { english: "My younger sibling was a college student.", korean: "동생은 대학생이었어요.", romanization: "dongsaengeun daehaksaengieosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "What is this?", korean: "이거 뭐예요?", romanization: "igeo mwoyeyo?", pronunciation: "뭐 + 예요", category: "Sentences" },
+  { english: "Who is that person?", korean: "저 사람은 누구예요?", romanization: "jeo sarameun nuguyeyo?", pronunciation: "누구 + 예요", category: "Sentences" },
+  { english: "What day is it today?", korean: "오늘 무슨 요일이에요?", romanization: "oneul museun yoirieyo?", pronunciation: null, category: "Sentences" },
+
+  // Is at a place (있다 — never 이에요)
+  { english: "My friend is at school.", korean: "친구는 학교에 있어요.", romanization: "chinguneun hakgyoe isseoyo", pronunciation: "is AT a place → 에 있어요, not 이에요", category: "Sentences" },
+  { english: "The bag was under the desk.", korean: "가방은 책상 밑에 있었어요.", romanization: "gabangeun chaeksang mite isseosseoyo", pronunciation: "was AT a place → 에 있었어요", category: "Sentences" },
+  { english: "Mom was at home.", korean: "어머니는 집에 있었어요.", romanization: "eomeonineun jibe isseosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "The bathroom is next to the kitchen.", korean: "화장실은 부엌 옆에 있어요.", romanization: "hwajangsireun bueok yeope isseoyo", pronunciation: null, category: "Sentences" },
+  { english: "Where is the bathroom?", korean: "화장실이 어디예요?", romanization: "hwajangsiri eodiyeyo?", pronunciation: "also 화장실이 어디에 있어요?", category: "Sentences" },
+  { english: "I'm not at home.", korean: "집에 없어요.", romanization: "jibe eopseoyo", pronunciation: null, category: "Sentences" },
+
+  // Have / there is (있다 / 없다)
+  { english: "I have an umbrella.", korean: "우산이 있어요.", romanization: "usani isseoyo", pronunciation: null, category: "Sentences" },
+  { english: "I don't have money.", korean: "돈이 없어요.", romanization: "doni eopseoyo", pronunciation: null, category: "Sentences" },
+  { english: "Do you have time tomorrow?", korean: "내일 시간 있어요?", romanization: "naeil sigan isseoyo?", pronunciation: "이/가 often dropped in questions", category: "Sentences" },
+  { english: "There is a computer in the library.", korean: "도서관에 컴퓨터가 있어요.", romanization: "doseogwane keompyuteoga isseoyo", pronunciation: null, category: "Sentences" },
+  { english: "There was no bread at home.", korean: "집에 빵이 없었어요.", romanization: "jibe ppangi eopseosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "I had a class on Wednesday.", korean: "수요일에 수업이 있었어요.", romanization: "suyoire sueobi isseosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "There were no taxis.", korean: "택시가 없었어요.", romanization: "taeksiga eopseosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "There was a lot of homework.", korean: "숙제가 많았어요.", romanization: "sukjega manasseoyo", pronunciation: "많다 → 많았어요", category: "Sentences" },
+  { english: "The food was delicious.", korean: "음식이 맛있었어요.", romanization: "eumsigi masisseosseoyo", pronunciation: "맛있다 → 맛있었어요", category: "Sentences" },
+  { english: "The movie was fun.", korean: "영화가 재미있었어요.", romanization: "yeonghwaga jaemiisseosseoyo", pronunciation: "재미있다 → 재미있었어요", category: "Sentences" },
+
+  // But / so (그런데 · 그렇지만 · 그래서)
+  { english: "I'm tired, but I want to see a movie.", korean: "피곤해요. 그런데 영화 보고 싶어요.", romanization: "pigonhaeyo. geureonde yeonghwa bogo sipeoyo", pronunciation: null, category: "Sentences" },
+  { english: "It's good, but it's expensive.", korean: "좋아요. 그렇지만 비싸요.", romanization: "joayo. geureochiman bissayo", pronunciation: null, category: "Sentences" },
+  { english: "It rained, so I stayed at home.", korean: "비가 왔어요. 그래서 집에 있었어요.", romanization: "biga wasseoyo. geuraeseo jibe isseosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "The weather was good, so we went on a picnic.", korean: "날씨가 좋았어요. 그래서 소풍을 갔어요.", romanization: "nalssiga joasseoyo. geuraeseo sopungeul gasseoyo", pronunciation: null, category: "Sentences" },
+  { english: "My daughter was sick, so she didn't go to daycare.", korean: "딸이 아팠어요. 그래서 어린이집에 안 갔어요.", romanization: "ttari apasseoyo. geuraeseo eorinijibe an gasseoyo", pronunciation: null, category: "Sentences" },
+
+  // To / from someone (한테 · 한테서)
+  { english: "I went to my mom.", korean: "어머니한테 갔어요.", romanization: "eomeonihante gasseoyo", pronunciation: "to a person → 한테 (not 에)", category: "Sentences" },
+  { english: "I gave my younger sibling an apple.", korean: "동생한테 사과를 줬어요.", romanization: "dongsaenghante sagwareul jwosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "I received a book from the teacher.", korean: "선생님한테서 책을 받았어요.", romanization: "seonsaengnimhanteseo chaegeul badasseoyo", pronunciation: "from a person → 한테서 (not 에서)", category: "Sentences" },
+  { english: "I got a phone call from a friend.", korean: "친구한테서 전화가 왔어요.", romanization: "chinguhanteseo jeonhwaga wasseoyo", pronunciation: "lit. a call came from a friend", category: "Sentences" },
+
+  // And / with, from / until, future, everyday
+  { english: "I ate kimbap with my friend.", korean: "친구하고 김밥을 먹었어요.", romanization: "chinguhago gimbabeul meogeosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "I drank milk and coffee.", korean: "우유하고 커피를 마셨어요.", romanization: "uyuhago keopireul masyeosseoyo", pronunciation: null, category: "Sentences" },
+  { english: "I bought a pen and a notebook at the bookstore.", korean: "서점에서 펜하고 공책을 샀어요.", romanization: "seojeomeseo penhago gongchaegeul sasseoyo", pronunciation: null, category: "Sentences" },
+  { english: "I went on a trip together with my family.", korean: "가족하고 같이 여행을 갔다 왔어요.", romanization: "gajokago gachi yeohaengeul gatda wasseoyo", pronunciation: "갔다 왔어요 = went and came back", category: "Sentences" },
+  { english: "I work from Monday to Friday.", korean: "월요일부터 금요일까지 일해요.", romanization: "woryoilbuteo geumyoilkkaji ilhaeyo", pronunciation: null, category: "Sentences" },
+  { english: "I'm going to go to Korea next year.", korean: "내년에 한국에 갈 거예요.", romanization: "naenyeone hanguge gal geoyeyo", pronunciation: null, category: "Sentences" },
+  { english: "I'm going to meet a friend on the weekend.", korean: "주말에 친구를 만날 거예요.", romanization: "jumare chingureul mannal geoyeyo", pronunciation: null, category: "Sentences" },
+  { english: "I studied at the library.", korean: "도서관에서 공부했어요.", romanization: "doseogwaneseo gongbuhaesseoyo", pronunciation: "doing something at a place → 에서", category: "Sentences" },
+  { english: "Why didn't you come yesterday?", korean: "어제 왜 안 왔어요?", romanization: "eoje wae an wasseoyo?", pronunciation: null, category: "Sentences" },
+  { english: "I like Korean food.", korean: "한국 음식을 좋아해요.", romanization: "hanguk eumsigeul joahaeyo", pronunciation: null, category: "Sentences" },
 ];
 
 const categories = [...new Set(allCards.map(c => c.category))];
 
 let activeCategory = "All";
+let direction = "en-ko";   // "en-ko" prompts in English, "ko-en" in Korean
 let deck = [...allCards];
 let idx = 0;
 
@@ -775,13 +926,17 @@ function render() {
     return;
   }
   const c = deck[idx];
+  const enKo = direction === "en-ko";
   frontCat.textContent = c.category;
-  frontMain.textContent = c.english;
+  frontMain.textContent = enKo ? c.english : c.korean;
   backCat.textContent = c.category;
-  backMain.textContent = c.korean;
-  backRoman.textContent = c.romanization || "";
+  backMain.textContent = enKo ? c.korean : c.english;
+  // Korean → English: the back is English, so show the hangul alongside its romanization.
+  backRoman.textContent = enKo ? (c.romanization || "") : `${c.korean} · ${c.romanization || ""}`;
+  frontMain.classList.toggle("long", frontMain.textContent.length > (enKo ? 28 : 10));
+  backMain.classList.toggle("long", backMain.textContent.length > (enKo ? 10 : 28));
   backPron.textContent = c.pronunciation || "";
-  backHint.textContent = "hover hangul for romanization";
+  backHint.textContent = enKo ? "hover hangul for romanization" : "hover for hangul + romanization";
   progressEl.textContent = `Card ${idx + 1} of ${deck.length}`;
   updateSpeakBtn();
 }
@@ -795,10 +950,23 @@ function currentSpeech() {
 
 const speakBtn = speakerButton(currentSpeech);
 document.getElementById("backSpeak").appendChild(speakBtn);
+// In Korean → English the hangul is the prompt, so it can be heard before flipping.
+const frontSpeakBtn = speakerButton(currentSpeech);
+document.getElementById("frontSpeak").appendChild(frontSpeakBtn);
 
 function updateSpeakBtn() {
   speakBtn.style.display = currentSpeech() ? "" : "none";
+  frontSpeakBtn.style.display = currentSpeech() && direction === "ko-en" ? "" : "none";
 }
+
+// --- Direction toggle ---
+document.querySelectorAll(".mode-btn[data-dir]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    direction = btn.dataset.dir;
+    document.querySelectorAll(".mode-btn[data-dir]").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
 
 // --- Romanization hover/tap ---
 backMain.addEventListener("mouseenter", () => backRoman.classList.add("visible"));
