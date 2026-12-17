@@ -548,7 +548,10 @@
     <strong>그리고 / 그래서:</strong> both join two sentences; 그래서 only when the first is
     the reason for the second. Only 그리고 can join nouns.<br>
     <strong>랑 / 이랑:</strong> the same batchim rule — 랑 after a vowel, 이랑 after a
-    consonant. 하고 means the same and never changes.
+    consonant. 하고 means the same and never changes.<br>
+    <strong>이다 / 있다:</strong> English &ldquo;is&rdquo; splits in two. 이다 (이에요/예요) is
+    A&nbsp;=&nbsp;B and glues onto the noun: 학생이에요. 있다 (있어요) is &ldquo;exists / is at /
+    have&rdquo;: 집에 있어요, 우산이 있어요. 맛있다 and 재미있다 are 있다 too.
   </p>
 </div>
 
@@ -651,11 +654,37 @@ const PARTICLES = [
     key: "이랑", roman: "i-rang", role: "with", form: "consonant",
     tip: "이랑 — 'and' / 'with' after a noun ending in a consonant (받침): 빵이랑 우유, 동생이랑. Casual; 하고 means the same.",
   },
+  // Only offered on 이다/있다 cards (Class 37 — Is / Was / Have). Each card shows
+  // the copula form that fits its noun next to 있다 in the same tense.
+  {
+    key: "이에요", roman: "i-e-yo", role: "copula",
+    tip: "이에요 — 이다, 'is' as A = B, after a consonant-final noun: 책이에요, 학생이에요. Glued straight onto the noun, no particle.",
+  },
+  {
+    key: "예요", roman: "ye-yo", role: "copula",
+    tip: "예요 — 이다, 'is' as A = B, after a vowel-final noun: 사과예요, 어디예요, 뭐예요.",
+  },
+  {
+    key: "이었어요", roman: "i-eo-sseo-yo", role: "copula",
+    tip: "이었어요 — 이다 in the past, 'was' as A = B, after a consonant: 월요일이었어요.",
+  },
+  {
+    key: "였어요", roman: "yeo-sseo-yo", role: "copula",
+    tip: "였어요 — 이다 in the past, 'was' as A = B, after a vowel: 버스였어요, 누구였어요.",
+  },
+  {
+    key: "있어요", roman: "i-sseo-yo", role: "exist",
+    tip: "있어요 — 있다: there is / is located at / I have. The thing takes 이/가 (or 은/는), the place takes 에: 집에 있어요, 우산이 있어요.",
+  },
+  {
+    key: "있었어요", roman: "i-sseo-sseo-yo", role: "exist",
+    tip: "있었어요 — 있다 in the past: there was / was at / I had: 집에 있었어요, 수업이 있었어요.",
+  },
 ];
 
 // The eight particle buttons every ordinary card offers. A card may override
-// this with its own `choices` list — the 누구/누가, 그리고/그래서 and 랑/이랑
-// cards show just their pair.
+// this with its own `choices` list — the 누구/누가, 그리고/그래서, 랑/이랑 and
+// 이다/있다 cards show just their pair.
 const DEFAULT_CHOICES = ["에", "에서", "을", "를", "이", "가", "은", "는"];
 
 // ===== Sentence data =====
@@ -1632,6 +1661,285 @@ const allCards = [
     explanation: "방학 is the topic being described. It ends in ㄱ → 은.",
     category: "은/는 — topic",
   },
+
+  // ===== Class 37 — 이다 vs 있다 (Is / Was / Have) =====
+  // Each card offers the copula form that fits its noun beside 있다 in the same
+  // tense, so the only question is which verb. English "is" covers both, which
+  // is the trap: 이다 = A is B, 있다 = A is (located) somewhere / exists / is had.
+
+  // 이다, present
+  {
+    before: "이거 사과", after: ".", answer: "예요", choices: ["예요", "있어요"],
+    explanation: "Naming what this is — this = an apple — is 이다. 사과 ends in a vowel → 예요.",
+    english: "This is an apple.",
+    romanization: "i-geo sa-gwa-ye-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "저는 학생", after: ".", answer: "이에요", choices: ["이에요", "있어요"],
+    explanation: "I = a student: an identity, so 이다. 학생 ends in ㅇ → 이에요. (학생이 있어요 would mean 'there is a student'.)",
+    english: "I'm a student.",
+    romanization: "jeo-neun hak-saeng-i-e-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "저 사람은 선생님", after: ".", answer: "이에요", choices: ["이에요", "있어요"],
+    explanation: "That person = a teacher — 이다 says what someone is. 선생님 ends in ㅁ → 이에요.",
+    english: "That person is a teacher.",
+    romanization: "jeo sa-ra-meun seon-saeng-ni-mi-e-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "화장실이 어디", after: "?", answer: "예요", choices: ["예요", "있어요"],
+    explanation: "어디 is a noun here — 'what place?' — and 이다 attaches to it: the bathroom = which place? To ask where it's located with 있다 you need 에: 어디에 있어요?",
+    english: "Where is the bathroom?",
+    romanization: "hwa-jang-si-ri eo-di-ye-yo?",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "이름이 뭐", after: "?", answer: "예요", choices: ["예요", "있어요"],
+    explanation: "Your name = what? Asking what something is uses 이다. 뭐 ends in a vowel → 예요.",
+    english: "What is your name?",
+    romanization: "i-reu-mi mwo-ye-yo?",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "오늘은 금요일", after: ".", answer: "이에요", choices: ["이에요", "있어요"],
+    explanation: "Today = Friday — an equation between two nouns, so 이다. 금요일 ends in ㄹ → 이에요.",
+    english: "Today is Friday.",
+    romanization: "o-neu-reun geu-myo-i-ri-e-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "여기는 도서관", after: ".", answer: "이에요", choices: ["이에요", "있어요"],
+    explanation: "It's about a place, but it says what this place *is* — here = the library — so 이다. 도서관 ends in ㄴ → 이에요. (도서관에 있어요 = 'I'm at the library'.)",
+    english: "This (place) is the library.",
+    romanization: "yeo-gi-neun do-seo-gwa-ni-e-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "제 친구는 한국 사람", after: ".", answer: "이에요", choices: ["이에요", "있어요"],
+    explanation: "My friend = a Korean person — nationality is identity, so 이다. 사람 ends in ㅁ → 이에요.",
+    english: "My friend is Korean.",
+    romanization: "je chin-gu-neun han-guk sa-ra-mi-e-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "그거 누구 거", after: "?", answer: "예요", choices: ["예요", "있어요"],
+    explanation: "That = whose thing? 거 ('thing') is a noun and 이다 attaches to it. It ends in a vowel → 예요.",
+    english: "Whose is that?",
+    romanization: "geu-geo nu-gu geo-ye-yo?",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "이 가방은 얼마", after: "?", answer: "예요", choices: ["예요", "있어요"],
+    explanation: "The bag = how much? Asking a price is 얼마 + 이다. 얼마 ends in a vowel → 예요.",
+    english: "How much is this bag?",
+    romanization: "i ga-bang-eun eol-ma-ye-yo?",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "저기가 우체국", after: ".", answer: "이에요", choices: ["이에요", "있어요"],
+    explanation: "Over there = the post office. It points out which building it is, so 이다. 우체국 ends in ㄱ → 이에요.",
+    english: "Over there is the post office.",
+    romanization: "jeo-gi-ga u-che-gu-gi-e-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "제 동생은 대학생", after: ".", answer: "이에요", choices: ["이에요", "있어요"],
+    explanation: "My younger sibling = a college student — identity, so 이다. 대학생 ends in ㅇ → 이에요.",
+    english: "My younger sibling is a college student.",
+    romanization: "je dong-saeng-eun dae-hak-saeng-i-e-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "여기가 제 집", after: ".", answer: "이에요", choices: ["이에요", "있어요"],
+    explanation: "This place = my house. Saying which place it is uses 이다. 집 ends in ㅂ → 이에요. (집에 있어요 would be 'I'm at home'.)",
+    english: "This is my house.",
+    romanization: "yeo-gi-ga je ji-bi-e-yo.",
+    category: "이다/있다 — is or have",
+  },
+
+  // 있다, present
+  {
+    before: "가방에 책이 ", after: ".", answer: "있어요", choices: ["이에요", "있어요"],
+    explanation: "There is a book (inside the bag) — existence in a place is 있다. The place takes 에 and the thing takes 이/가, which 이다 never does.",
+    english: "There's a book in the bag.",
+    romanization: "ga-bang-e chae-gi i-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "저는 언니가 ", after: ".", answer: "있어요", choices: ["예요", "있어요"],
+    explanation: "'I have' is 있다 in Korean — literally 'as for me, an older sister exists'. 언니 takes 가 as the subject of 있다.",
+    english: "I have an older sister.",
+    romanization: "jeo-neun eon-ni-ga i-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "내일 시간 ", after: "?", answer: "있어요", choices: ["이에요", "있어요"],
+    explanation: "Having time is 시간이 있다, and speech often drops the 이: 시간 있어요? 시간이에요 is a different sentence: 'it's time'.",
+    english: "Do you have time tomorrow?",
+    romanization: "nae-il si-gan i-sseo-yo?",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "친구는 학교에 ", after: ".", answer: "있어요", choices: ["예요", "있어요"],
+    explanation: "English says 'is', but this is location: my friend is located at school. Being somewhere is 있다, with 에 on the place.",
+    english: "My friend is at school.",
+    romanization: "chin-gu-neun hak-gyo-e i-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "화장실은 부엌 옆에 ", after: ".", answer: "있어요", choices: ["이에요", "있어요"],
+    explanation: "Where the bathroom is located — next to the kitchen — is 있다. The 에 on 옆 is the giveaway.",
+    english: "The bathroom is next to the kitchen.",
+    romanization: "hwa-jang-si-reun bu-eok yeo-pe i-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "지금 어디에 ", after: "?", answer: "있어요", choices: ["예요", "있어요"],
+    explanation: "어디에 = 'at where' — asking someone's location, so 있다. Compare 어디예요? ('what place is it?'), with no 에.",
+    english: "Where are you now?",
+    romanization: "ji-geum eo-di-e i-sseo-yo?",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "도서관에 컴퓨터가 ", after: ".", answer: "있어요", choices: ["예요", "있어요"],
+    explanation: "Computers exist in the library — existence, so 있다. Place + 에, thing + 이/가.",
+    english: "There are computers in the library.",
+    romanization: "do-seo-gwa-ne keom-pyu-teo-ga i-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "우산 ", after: "?", answer: "있어요", choices: ["이에요", "있어요"],
+    explanation: "Do you have an umbrella? 'Have' is 있다. The 이 of 우산이 is dropped in casual speech. 우산이에요? would ask 'is it an umbrella?'.",
+    english: "Do you have an umbrella?",
+    romanization: "u-san i-sseo-yo?",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "형은 지금 집에 ", after: ".", answer: "있어요", choices: ["이에요", "있어요"],
+    explanation: "My older brother is located at home — 있다. 집에 (at home) marks a location, never an identity.",
+    english: "My older brother is at home now.",
+    romanization: "hyeong-eun ji-geum ji-be i-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "이 음식은 맛", after: ".", answer: "있어요", choices: ["이에요", "있어요"],
+    explanation: "맛있다 is literally 'taste exists', written as one word, and it's 있다 inside. 맛이에요 would mean 'it is a taste'.",
+    english: "This food is delicious.",
+    romanization: "i eum-si-geun ma-si-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "영화가 재미", after: ".", answer: "있어요", choices: ["예요", "있어요"],
+    explanation: "재미있다 = 'fun exists', written as one word with 있다 inside, like 맛있다. 재미예요 would mean 'it is fun (the noun)', which isn't a sentence anyone says.",
+    english: "The movie is fun.",
+    romanization: "yeong-hwa-ga jae-mi-i-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+
+  // 이다, past
+  {
+    before: "어제는 월요일", after: ".", answer: "이었어요", choices: ["이었어요", "있었어요"],
+    explanation: "Yesterday = Monday, so 이다 in the past. 월요일 ends in ㄹ → 이었어요.",
+    english: "Yesterday was Monday.",
+    romanization: "eo-je-neun wo-ryo-i-ri-eo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "저거 호텔", after: ".", answer: "이었어요", choices: ["이었어요", "있었어요"],
+    explanation: "That (building) = a hotel, in the past. Saying what something was is 이다. 호텔 ends in ㄹ → 이었어요.",
+    english: "That was a hotel.",
+    romanization: "jeo-geo ho-te-ri-eo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "택시가 아니었어요. 버스", after: ".", answer: "였어요", choices: ["였어요", "있었어요"],
+    explanation: "It wasn't a taxi; it = a bus. 아니다 is the negative of 이다, and the correction uses 이다 too. 버스 ends in a vowel → 였어요.",
+    english: "It wasn't a taxi. It was a bus.",
+    romanization: "taek-si-ga a-ni-eo-sseo-yo. beo-seu-yeo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "동생은 대학생", after: ".", answer: "이었어요", choices: ["이었어요", "있었어요"],
+    explanation: "My sibling = a college student (back then) — identity in the past, so 이다. 대학생 ends in ㅇ → 이었어요.",
+    english: "My younger sibling was a college student.",
+    romanization: "dong-saeng-eun dae-hak-saeng-i-eo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "그 사람은 누구", after: "?", answer: "였어요", choices: ["였어요", "있었어요"],
+    explanation: "That person = who? Asking someone's identity is 이다. 누구 ends in a vowel → 였어요.",
+    english: "Who was that person?",
+    romanization: "geu sa-ra-meun nu-gu-yeo-sseo-yo?",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "어제 학교에 갔어요. 그런데 일요일", after: ".", answer: "이었어요", choices: ["이었어요", "있었어요"],
+    explanation: "It (that day) = Sunday — 이다. 일요일 ends in ㄹ → 이었어요.",
+    english: "I went to school yesterday, but it was Sunday.",
+    romanization: "eo-je hak-gyo-e ga-sseo-yo. geu-reon-de i-ryo-i-ri-eo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "어머니는 선생님", after: ".", answer: "이었어요", choices: ["이었어요", "있었어요"],
+    explanation: "My mother = a teacher. A job is an identity, so 이다. 선생님 ends in ㅁ → 이었어요.",
+    english: "My mother was a teacher.",
+    romanization: "eo-meo-ni-neun seon-saeng-ni-mi-eo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+
+  // 있다, past
+  {
+    before: "가방은 책상 밑에 ", after: ".", answer: "있었어요", choices: ["이었어요", "있었어요"],
+    explanation: "English 'was', but it says where the bag was located — under the desk — so 있다. The 에 on 밑 marks a location.",
+    english: "The bag was under the desk.",
+    romanization: "ga-bang-eun chaek-sang mi-te i-sseo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "어머니는 집에 ", after: ".", answer: "있었어요", choices: ["였어요", "있었어요"],
+    explanation: "Mother was at home: a location, so 있다. 집에 = at home.",
+    english: "Mother was at home.",
+    romanization: "eo-meo-ni-neun ji-be i-sseo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "수요일에 수업이 ", after: ".", answer: "있었어요", choices: ["이었어요", "있었어요"],
+    explanation: "A class existed (took place) on Wednesday — 있다. 수업 is the subject with 이.",
+    english: "There was a class on Wednesday.",
+    romanization: "su-yo-i-re su-eo-bi i-sseo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "비가 왔어요. 그래서 집에 ", after: ".", answer: "있었어요", choices: ["이었어요", "있었어요"],
+    explanation: "Staying home is being located at home — 집에 있다. 이다 can't follow 에.",
+    english: "It rained. So I stayed home.",
+    romanization: "bi-ga wa-sseo-yo. geu-rae-seo ji-be i-sseo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "어제 시간이 ", after: "?", answer: "있었어요", choices: ["이었어요", "있었어요"],
+    explanation: "Did you have time? 'Have' is 있다, and 시간 is its subject with 이. 시간이었어요 would be 'it was time'.",
+    english: "Did you have time yesterday?",
+    romanization: "eo-je si-ga-ni i-sseo-sseo-yo?",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "피자가 맛", after: ".", answer: "있었어요", choices: ["이었어요", "있었어요"],
+    explanation: "맛있다 ('taste exists') is one word built on 있다, so the past is 맛있었어요.",
+    english: "The pizza was delicious.",
+    romanization: "pi-ja-ga ma-si-sseo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
+  {
+    before: "어제 저는 커피숍에 ", after: ".", answer: "있었어요", choices: ["였어요", "있었어요"],
+    explanation: "I was at the café: where I was, so 있다. The 에 on 커피숍 marks a location.",
+    english: "I was at the café yesterday.",
+    romanization: "eo-je jeo-neun keo-pi-syo-be i-sseo-sseo-yo.",
+    category: "이다/있다 — is or have",
+  },
 ];
 
 // ===== Normalization =====
@@ -1767,6 +2075,15 @@ const ROLE_NAME = {
   and: "and",
   so: "so",
   with: "and / with",
+  copula: "이다 (is = )",
+  exist: "있다 (exists / has)",
+};
+
+// 이다 vs 있다 is about meaning (equals vs exists), not case roles, so like the
+// other either-ors it gets its own explanation, keyed by the role picked.
+const IS_PAIR = {
+  copula: "이다 (이에요/예요) says A = B — it names what something is, and glues straight onto that noun. This sentence isn't naming anything: it says where something is, that it exists, or that someone has it, and that is 있다. (English 'is' covers both; Korean doesn't.)",
+  exist: "있다 says something exists, is located somewhere, or is had. This sentence says what something is — an identity, A = B — and that is 이다, attached directly to the noun with no 이/가 and no 에.",
 };
 
 // 그리고 vs 그래서 is about the logic between two sentences, not grammar roles.
@@ -1845,6 +2162,7 @@ function whyNot(chosenKey, correctKey, noun) {
 
   if (WHO_PAIR[chosenKey] && WHO_PAIR[correctKey]) return WHO_PAIR[chosenKey];
   if (CONJ_PAIR[chosenKey] && CONJ_PAIR[correctKey]) return CONJ_PAIR[chosenKey];
+  if (IS_PAIR[chosen.role] && IS_PAIR[correct.role] && chosen.role !== correct.role) return IS_PAIR[chosen.role];
 
   // Same job, wrong form — this is purely the batchim rule.
   if (chosen.role === correct.role) {
